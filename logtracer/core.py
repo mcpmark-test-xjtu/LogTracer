@@ -3,6 +3,7 @@ Core log tracing functions
 """
 
 import re
+from asyncio import log
 from datetime import datetime
 from typing import Dict, List, Optional, Tuple
 
@@ -50,6 +51,7 @@ def format_timestamp(timestamp: str, output_format: str = "%Y-%m-%d %H:%M:%S") -
     """
     try:
         dt = datetime.strptime(timestamp, "%Y-%m-%d %H:%M:%S")
+        log.debug(f"Formatted timestamp: {dt}")
         return dt.strftime(output_format)
     except ValueError:
         return timestamp
